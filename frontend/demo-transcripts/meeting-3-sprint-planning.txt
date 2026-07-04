@@ -1,0 +1,37 @@
+Sprint 3 Planning — January 22, 2024
+Attendees: Aisha (Lead Engineer), Tom (Backend Dev), Priya (Product), Marcus (CTO)
+
+Aisha: Sprint 3 is primarily focused on completing the Stripe payment integration and getting it to staging. Tom, can you give us a status update first?
+
+Tom: Core payment flow is done — charge, refund, and receipt generation are all working in our development environment. I've been testing edge cases: card declines, insufficient funds, expired cards. All handled correctly.
+
+Priya: That's great progress. From the product side, I need the payment confirmation emails integrated by end of sprint. Customers need to receive a receipt within 30 seconds of a successful transaction.
+
+Tom: That's tied to the webhook implementation. When Stripe fires the payment_intent.succeeded event, we generate and send the email. I can have that done by Wednesday.
+
+Marcus: What's the status on the subscription setup?
+
+Tom: Basic subscription creation and cancellation are done. I still need to implement the trial period logic and the dunning flow — what happens when a payment fails mid-subscription.
+
+Aisha: Let's scope that into Sprint 4. For Sprint 3 the must-haves are: core payments, webhooks for confirmation emails, and the billing portal so customers can update their payment method.
+
+Marcus: Agreed. Don't let scope creep push the launch date. The Stripe billing portal is actually a hosted page — minimal custom code needed on our side, which is one of the advantages we noted when we chose Stripe over PayPal.
+
+Priya: I've finalized the UX for the checkout page. It uses Stripe Elements so it's fully PCI-compliant without us hosting card data ourselves. Design review is Thursday.
+
+Tom: One open question — we haven't decided on which currencies to support at launch.
+
+Marcus: Sarah and James agreed in the strategy review to support USD, EUR, and GBP for launch. Stripe handles the currency conversion automatically which was another point in their favor over PayPal.
+
+Aisha: Good. Tom, can you make sure the currency is passed correctly in the payment intent creation?
+
+Tom: Already done for USD. I'll extend it for EUR and GBP today.
+
+Sprint 3 commitments:
+- Tom: Stripe webhook handlers (payment_intent.succeeded, payment_intent.failed)
+- Tom: Transactional email on payment confirmation
+- Tom: Billing portal integration
+- Aisha: Code review and staging deployment by January 26
+- Priya: Checkout UX design review Thursday
+- Marcus: Security review of Stripe API key management
+- Open: Trial period and dunning logic → deferred to Sprint 4

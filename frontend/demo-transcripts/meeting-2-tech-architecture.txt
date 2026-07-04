@@ -1,0 +1,36 @@
+Tech Architecture Meeting — January 11, 2024
+Attendees: Marcus (CTO), Aisha (Lead Engineer), Tom (Backend Dev), Sarah (CEO)
+
+Marcus: Alright, I've done the technical deep-dive on Stripe vs PayPal. I'm going to walk everyone through the findings.
+
+Aisha: Great. Tom and I also spent a few hours with both sandbox environments this week to get hands-on impressions.
+
+Marcus: Let's start with API design. Stripe uses a resource-oriented REST API with excellent documentation. PayPal's API is older, has multiple generations of endpoints coexisting, and the documentation is inconsistent between their legacy and newer v2 APIs.
+
+Tom: I can confirm that from hands-on testing. Setting up a basic payment intent with Stripe took me about 30 minutes including error handling. The PayPal equivalent took almost 3 hours because their SDK documentation didn't match the actual behavior in several places.
+
+Marcus: On webhooks — critical for our subscription model — Stripe's webhook system is rock-solid. Built-in retry logic, clear event types, excellent testing tools. PayPal webhooks have historically had reliability issues and require more defensive coding.
+
+Aisha: For subscriptions specifically, Stripe's billing product is purpose-built for this. We can model our entire pricing structure — monthly, annual, usage-based, trials — natively. PayPal requires workarounds for subscription management.
+
+Sarah: What about the cost analysis James put together?
+
+Marcus: For our projected volume of 5,000 transactions per month in year one, Stripe comes out about $200 cheaper per month than PayPal when you factor in international fees. That gap widens significantly as we scale internationally.
+
+Tom: One more thing — Stripe has a test mode that's a perfect replica of production. It even simulates failure scenarios. Really important for our QA process.
+
+Marcus: Based on all of this, my recommendation is Stripe. The technical superiority, faster integration timeline, better subscription support, and cost advantage at scale all point in the same direction.
+
+Sarah: I'm convinced. This is the decision — we're going with Stripe as our payment provider. Marcus, I want the integration kicked off by Monday.
+
+Aisha: We can start with the core payment flow this sprint and layer in subscription management and the webhook handlers in sprint two.
+
+Marcus: Agreed. Tom, you'll be the lead on implementation. I'll pair with you on the webhook architecture.
+
+Action items:
+- DECIDED: Stripe selected as payment provider
+- Tom: Begin Stripe integration Monday January 15
+- Marcus: Set up Stripe account, API keys, webhook endpoints in staging
+- Aisha: Update architecture diagram to reflect Stripe integration
+- Sprint 1 scope: Core payment flow (charge, refund, receipt)
+- Sprint 2 scope: Subscriptions, webhooks, billing portal

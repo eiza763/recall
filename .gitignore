@@ -1,0 +1,23 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+
+# Secrets — never commit real API keys
+backend/.env
+
+# Local data / databases
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
