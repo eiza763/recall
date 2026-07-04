@@ -14,5 +14,5 @@ export interface MeetingDetail extends Meeting {
 export interface QueryResponse {
   question: string;
   answer: string;
-  sources: unknown[];
+  sources: string[];
 }

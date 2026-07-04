@@ -7,6 +7,7 @@ import { queryMeetings } from "@/lib/api";
 interface ChatMessage {
   question: string;
   answer: string;
+  sources: string[];
 }
 
 const EXAMPLES = [
@@ -40,7 +41,7 @@ export default function ChatPage() {
       const res = await queryMeetings(text);
       setHistory((prev) => [
         ...prev,
-        { question: text, answer: res.answer },
+        { question: text, answer: res.answer, sources: res.sources },
       ]);
     } catch (err: unknown) {
       setError(
@@ -111,8 +112,25 @@ export default function ChatPage() {
               <div className="w-7 h-7 rounded-full bg-violet-950 border border-violet-800 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <BrainCircuit size={14} className="text-violet-400" />
               </div>
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-200 max-w-[85%] leading-relaxed whitespace-pre-wrap">
-                {item.answer}
+              <div className="max-w-[85%] space-y-2">
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
+                  {item.answer}
+                </div>
+                {item.sources.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 px-1">
+                    <span className="text-[11px] text-slate-500 uppercase tracking-wide">
+                      Sources:
+                    </span>
+                    {item.sources.map((source) => (
+                      <span
+                        key={source}
+                        className="text-xs text-violet-300 bg-violet-950/50 border border-violet-800/60 rounded-full px-2.5 py-0.5"
+                      >
+                        {source}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

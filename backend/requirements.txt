@@ -5,5 +5,5 @@ aiosqlite==0.20.0
 python-multipart>=0.0.22
 pydantic-settings==2.7.0
 python-dotenv==1.0.1
-cognee
-fastembed
+cognee==1.2.2
+fastembed==0.8.0

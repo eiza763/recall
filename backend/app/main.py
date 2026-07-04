@@ -45,7 +45,10 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
-    allow_credentials=True,
+    # No cookies/auth headers cross-origin — the frontend calls the API with
+    # plain fetch(), so allow_credentials stays False. This lets allow_origins
+    # safely be "*" (browsers reject "*" combined with allow_credentials=True).
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

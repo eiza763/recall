@@ -29,5 +29,5 @@ async def query(request: QueryRequest):
     return QueryResponse(
         question=request.question,
         answer=result["answer"],
-        sources=[],
+        sources=result["sources"],
     )

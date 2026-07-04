@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import AsyncSessionLocal, get_db
 from app.models import Meeting
 from app.schemas import MeetingDetail, MeetingResponse
-from app.services.cognee_service import ingest_meeting
+from app.services.cognee_service import delete_meeting_data, ingest_meeting
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -117,10 +117,11 @@ async def get_meeting(meeting_id: str, db: AsyncSession = Depends(get_db)):
 
 @router.delete("/{meeting_id}", status_code=204)
 async def delete_meeting(meeting_id: str, db: AsyncSession = Depends(get_db)):
-    """Remove a meeting record (does not remove it from cognee's dataset)."""
+    """Remove a meeting record and its transcript from cognee's dataset."""
     result = await db.execute(select(Meeting).where(Meeting.id == meeting_id))
     meeting = result.scalar_one_or_none()
     if not meeting:
         raise HTTPException(status_code=404, detail="Meeting not found.")
+    await delete_meeting_data(meeting.title)
     await db.delete(meeting)
     await db.commit()
