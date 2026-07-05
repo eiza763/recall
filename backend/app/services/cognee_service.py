@@ -46,6 +46,10 @@ def _set_cognee_env(llm_api_key: str, llm_endpoint: str, llm_model: str, data_pa
         # Vector store (LanceDB — no extra infra needed)
         "VECTOR_DB_PROVIDER": "lancedb",
         "VECTOR_DB_PATH": data_path,
+        # Every query here is an independent one-off question, not a multi-turn
+        # conversation — disable cognee's session memory so repeated/similar
+        # questions always get a real answer instead of a cached "Got it."
+        "CACHING": "false",
     }
     for key, value in env.items():
         os.environ.setdefault(key, value)
